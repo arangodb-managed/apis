@@ -1345,6 +1345,12 @@ export interface ListArangoPlatformBundlesRequest {
   // Identifier for the region for which platform bundles are requested.
   // string
   region_id?: string;
+  
+  // ArangoDB version (e.g. 4.0.0) for which platform bundles are requested.
+  // If set, only bundles that support this version are returned.
+  // If not set, bundles are not filtered by version.
+  // string
+  arangodb_version?: string;
 }
 
 // Request arguments for ListCPUSizes
