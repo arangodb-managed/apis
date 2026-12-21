@@ -8482,8 +8482,8 @@ type DataServiceClient interface {
 	// Calculate the credits of a deployment of given settings, for organizations
 	// on the new billing system (Billing 2.0).
 	// The credits follow from the estimated usage of the configuration, priced with
-	// the credit plan that is active now. They include the support plan and the
-	// AEU discount of the organization.
+	// the credit plan that is active now. They include the support plan, and are
+	// the same for every organization.
 	// Required permissions:
 	// - data.deploymentprice.calculate
 	CalculateDeploymentCredits(ctx context.Context, in *DeploymentPriceRequest, opts ...grpc.CallOption) (*DeploymentCredits, error)
@@ -8978,8 +8978,8 @@ type DataServiceServer interface {
 	// Calculate the credits of a deployment of given settings, for organizations
 	// on the new billing system (Billing 2.0).
 	// The credits follow from the estimated usage of the configuration, priced with
-	// the credit plan that is active now. They include the support plan and the
-	// AEU discount of the organization.
+	// the credit plan that is active now. They include the support plan, and are
+	// the same for every organization.
 	// Required permissions:
 	// - data.deploymentprice.calculate
 	CalculateDeploymentCredits(context.Context, *DeploymentPriceRequest) (*DeploymentCredits, error)

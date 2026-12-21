@@ -1912,8 +1912,8 @@ export interface IDataService {
   // Calculate the credits of a deployment of given settings, for organizations
   // on the new billing system (Billing 2.0).
   // The credits follow from the estimated usage of the configuration, priced with
-  // the credit plan that is active now. They include the support plan and the
-  // AEU discount of the organization.
+  // the credit plan that is active now. They include the support plan, and are
+  // the same for every organization.
   // Required permissions:
   // - data.deploymentprice.calculate
   CalculateDeploymentCredits: (req: DeploymentPriceRequest) => Promise<DeploymentCredits>;
@@ -2204,8 +2204,8 @@ export class DataService implements IDataService {
   // Calculate the credits of a deployment of given settings, for organizations
   // on the new billing system (Billing 2.0).
   // The credits follow from the estimated usage of the configuration, priced with
-  // the credit plan that is active now. They include the support plan and the
-  // AEU discount of the organization.
+  // the credit plan that is active now. They include the support plan, and are
+  // the same for every organization.
   // Required permissions:
   // - data.deploymentprice.calculate
   async CalculateDeploymentCredits(req: DeploymentPriceRequest): Promise<DeploymentCredits> {
