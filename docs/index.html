@@ -484,6 +484,10 @@ title: "ArangoGraph Insights Platform API"
                 </li>
               
                 <li>
+                  <a href="#arangodb.cloud.billing.v1.LensingCreditPrice"><span class="badge">M</span>LensingCreditPrice</a>
+                </li>
+              
+                <li>
                   <a href="#arangodb.cloud.billing.v1.ListEverestInvoicesRequest"><span class="badge">M</span>ListEverestInvoicesRequest</a>
                 </li>
               
@@ -859,6 +863,14 @@ title: "ArangoGraph Insights Platform API"
               
                 <li>
                   <a href="#arangodb.cloud.data.v1.DeploymentCredentialsRequest"><span class="badge">M</span>DeploymentCredentialsRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#arangodb.cloud.data.v1.DeploymentCredits"><span class="badge">M</span>DeploymentCredits</a>
+                </li>
+              
+                <li>
+                  <a href="#arangodb.cloud.data.v1.DeploymentCredits.NetworkTransferCredits"><span class="badge">M</span>DeploymentCredits.NetworkTransferCredits</a>
                 </li>
               
                 <li>
@@ -6155,6 +6167,51 @@ Not set for a subscription without an end date. </p></td>
 
         
       
+        <h3 id="arangodb.cloud.billing.v1.LensingCreditPrice">LensingCreditPrice</h3>
+        <p>LensingCreditPrice is the price of one credit for an organization in the</p><p>new (Lensing based) billing system.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>organization_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Identifier of the organization the price applies to. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>currency_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Identifier of the currency of the price. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>price_per_credit</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Price of one credit, excluding taxes, as a decimal string, e.g. &#34;2.45&#34;. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>synced_at</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>Timestamp of the last successful synchronization of the price. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="arangodb.cloud.billing.v1.ListEverestInvoicesRequest">ListEverestInvoicesRequest</h3>
         <p>Request arguments for ListEverestInvoices</p>
 
@@ -7009,6 +7066,18 @@ Required permissions:
               </tr>
             
               <tr>
+                <td>GetLensingCreditPrice</td>
+                <td><a href="#arangodb.cloud.common.v1.IDOptions">.arangodb.cloud.common.v1.IDOptions</a></td>
+                <td><a href="#arangodb.cloud.billing.v1.LensingCreditPrice">LensingCreditPrice</a></td>
+                <td><p>Get the price of one credit for the organization identified by the given
+ID (new billing system). The price is the list price of the pay as you go
+price book of the legal entity of the organization and is refreshed periodically.
+Returns a not-found error when no price is known for that legal entity.
+Required permissions:
+- data.deploymentprice.calculate on the organization identified by the given ID</p></td>
+              </tr>
+            
+              <tr>
                 <td>GetPLGCreditBalance</td>
                 <td><a href="#arangodb.cloud.common.v1.IDOptions">.arangodb.cloud.common.v1.IDOptions</a></td>
                 <td><a href="#arangodb.cloud.billing.v1.PLGCreditBalance">PLGCreditBalance</a></td>
@@ -7251,6 +7320,16 @@ Required permissions:
                 <td>GetLensingCreditBalance</td>
                 <td>GET</td>
                 <td>/api/billing/v1/organization/{id}/lensing-credit-balance</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>GetLensingCreditPrice</td>
+                <td>GET</td>
+                <td>/api/billing/v1/organization/{id}/lensing-credit-price</td>
                 <td></td>
               </tr>
               
@@ -11136,6 +11215,83 @@ Default to username of root user. </p></td>
 
         
       
+        <h3 id="arangodb.cloud.data.v1.DeploymentCredits">DeploymentCredits</h3>
+        <p>Credits of a deployment of given settings (Billing 2.0).</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>credits_per_hour</td>
+                  <td><a href="#double">double</a></td>
+                  <td></td>
+                  <td><p>Credits per hour of the components that follow from the configuration
+(CPU, memory, storage, AEU). </p></td>
+                </tr>
+              
+                <tr>
+                  <td>network_transfer_credits</td>
+                  <td><a href="#arangodb.cloud.data.v1.DeploymentCredits.NetworkTransferCredits">DeploymentCredits.NetworkTransferCredits</a></td>
+                  <td>repeated</td>
+                  <td><p>Credits of network transfer (variable depending on usage), one entry per destination. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>backup_credits_per_gb_per_hour</td>
+                  <td><a href="#double">double</a></td>
+                  <td></td>
+                  <td><p>Credits per GB per hour of uploaded backup storage (variable depending on usage). </p></td>
+                </tr>
+              
+                <tr>
+                  <td>credit_plan_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Identifier of the credit plan the credits were calculated with. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="arangodb.cloud.data.v1.DeploymentCredits.NetworkTransferCredits">DeploymentCredits.NetworkTransferCredits</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>destination</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Destination of the network transfer: &#34;Internet&#34;, &#34;InCluster&#34; or &#34;PrivateEndpoint&#34;. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>credits_per_gb</td>
+                  <td><a href="#double">double</a></td>
+                  <td></td>
+                  <td><p>Credits per GB of network transfer (into and out of the database). </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="arangodb.cloud.data.v1.DeploymentFeatures">DeploymentFeatures</h3>
         <p>Features that are available to new deployments in a given context.</p>
 
@@ -11652,6 +11808,14 @@ This field is ignored unless model is &#34;flexible&#34;. </p></td>
                   <td><a href="#bool">bool</a></td>
                   <td></td>
                   <td><p>If set, request for prices based on ArangoGraph credits. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>arangodb_platform_bundle</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>ArangoDB Platform bundle of the deployment (&#34;coredb&#34;, &#34;aisuite&#34;, &#34;datascience&#34;).
+Only used by CalculateDeploymentCredits. </p></td>
                 </tr>
               
             </tbody>
@@ -13268,6 +13432,19 @@ Required permissions:
               </tr>
             
               <tr>
+                <td>CalculateDeploymentCredits</td>
+                <td><a href="#arangodb.cloud.data.v1.DeploymentPriceRequest">DeploymentPriceRequest</a></td>
+                <td><a href="#arangodb.cloud.data.v1.DeploymentCredits">DeploymentCredits</a></td>
+                <td><p>Calculate the credits of a deployment of given settings, for organizations
+on the new billing system (Billing 2.0).
+The credits follow from the estimated usage of the configuration, priced with
+the credit plan that is active now. They include the support plan and the
+AEU discount of the organization.
+Required permissions:
+- data.deploymentprice.calculate</p></td>
+              </tr>
+            
+              <tr>
                 <td>GetDeploymentFeatures</td>
                 <td><a href="#arangodb.cloud.data.v1.DeploymentFeaturesRequest">DeploymentFeaturesRequest</a></td>
                 <td><a href="#arangodb.cloud.data.v1.DeploymentFeatures">DeploymentFeatures</a></td>
@@ -13600,6 +13777,16 @@ Required permissions:
                 <td>CalculateDeploymentPrice</td>
                 <td>GET</td>
                 <td>/api/data/v1/deployment-price/calculate</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>CalculateDeploymentCredits</td>
+                <td>GET</td>
+                <td>/api/data/v1/deployment-credits/calculate</td>
                 <td></td>
               </tr>
               

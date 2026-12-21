@@ -120,6 +120,18 @@ service BillingService {
         };
     }
 
+    // Get the price of one credit for the organization identified by the given
+    // ID (new billing system). The price is the list price of the pay as you go
+    // price book of the legal entity of the organization and is refreshed periodically.
+    // Returns a not-found error when no price is known for that legal entity.
+    // Required permissions:
+    // - data.deploymentprice.calculate on the organization identified by the given ID
+    rpc GetLensingCreditPrice(common.v1.IDOptions) returns (LensingCreditPrice) {
+        option (google.api.http) = {
+            get: "/api/billing/v1/organization/{id}/lensing-credit-price"
+        };
+    }
+
     // Get the balance of the free credits of the PLG organization identified by
     // the given ID (new billing system). A PLG organization is created by a
     // sign-up on arango.ai and gets its credits once, with no time limit.
@@ -504,6 +516,19 @@ message ListEverestInvoicesRequest {
     string organization_id = 1;
     // Standard list options
     common.v1.ListOptions options = 10;
+}
+
+// LensingCreditPrice is the price of one credit for an organization in the
+// new (Lensing based) billing system.
+message LensingCreditPrice {
+    // Identifier of the organization the price applies to.
+    string organization_id = 1;
+    // Identifier of the currency of the price.
+    string currency_id = 2;
+    // Price of one credit, excluding taxes, as a decimal string, e.g. "2.45".
+    string price_per_credit = 3;
+    // Timestamp of the last successful synchronization of the price.
+    google.protobuf.Timestamp synced_at = 4;
 }
 
 // LensingCreditBalance is the prepaid credit balance of an organization in

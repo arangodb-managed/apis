@@ -468,6 +468,26 @@ export interface LensingCreditBalance {
   last_synced_at?: googleTypes.Timestamp;
 }
 
+// LensingCreditPrice is the price of one credit for an organization in the
+// new (Lensing based) billing system.
+export interface LensingCreditPrice {
+  // Identifier of the organization the price applies to.
+  // string
+  organization_id?: string;
+  
+  // Identifier of the currency of the price.
+  // string
+  currency_id?: string;
+  
+  // Price of one credit, excluding taxes, as a decimal string, e.g. "2.45".
+  // string
+  price_per_credit?: string;
+  
+  // Timestamp of the last successful synchronization of the price.
+  // googleTypes.Timestamp
+  synced_at?: googleTypes.Timestamp;
+}
+
 // Request arguments for ListEverestInvoices
 export interface ListEverestInvoicesRequest {
   // Request invoices for the organization with this id.
@@ -838,6 +858,14 @@ export interface IBillingService {
   // - credit.creditbundle.list on the organization identified by the given ID
   GetLensingCreditBalance: (req: arangodb_cloud_common_v1_IDOptions) => Promise<LensingCreditBalance>;
   
+  // Get the price of one credit for the organization identified by the given
+  // ID (new billing system). The price is the list price of the pay as you go
+  // price book of the legal entity of the organization and is refreshed periodically.
+  // Returns a not-found error when no price is known for that legal entity.
+  // Required permissions:
+  // - data.deploymentprice.calculate on the organization identified by the given ID
+  GetLensingCreditPrice: (req: arangodb_cloud_common_v1_IDOptions) => Promise<LensingCreditPrice>;
+  
   // Get the balance of the free credits of the PLG organization identified by
   // the given ID (new billing system). A PLG organization is created by a
   // sign-up on arango.ai and gets its credits once, with no time limit.
@@ -1009,6 +1037,18 @@ export class BillingService implements IBillingService {
   // - credit.creditbundle.list on the organization identified by the given ID
   async GetLensingCreditBalance(req: arangodb_cloud_common_v1_IDOptions): Promise<LensingCreditBalance> {
     const path = `/api/billing/v1/organization/${encodeURIComponent(req.id || '')}/lensing-credit-balance`;
+    const url = path + api.queryString(req, [`id`]);
+    return api.get(url, undefined);
+  }
+  
+  // Get the price of one credit for the organization identified by the given
+  // ID (new billing system). The price is the list price of the pay as you go
+  // price book of the legal entity of the organization and is refreshed periodically.
+  // Returns a not-found error when no price is known for that legal entity.
+  // Required permissions:
+  // - data.deploymentprice.calculate on the organization identified by the given ID
+  async GetLensingCreditPrice(req: arangodb_cloud_common_v1_IDOptions): Promise<LensingCreditPrice> {
+    const path = `/api/billing/v1/organization/${encodeURIComponent(req.id || '')}/lensing-credit-price`;
     const url = path + api.queryString(req, [`id`]);
     return api.get(url, undefined);
   }
