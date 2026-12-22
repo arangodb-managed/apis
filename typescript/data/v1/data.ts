@@ -900,6 +900,35 @@ export interface DeploymentCredentialsRequest {
   reason?: string;
 }
 
+// Credits of a deployment of given settings (Billing 2.0).
+export interface DeploymentCredits {
+  // Credits per hour of the components that follow from the configuration
+  // (CPU, memory, storage, AEU).
+  // number
+  credits_per_hour?: number;
+  
+  // Credits of network transfer (variable depending on usage), one entry per destination.
+  // DeploymentCredits_NetworkTransferCredits
+  network_transfer_credits?: DeploymentCredits_NetworkTransferCredits[];
+  
+  // Credits per GB per hour of uploaded backup storage (variable depending on usage).
+  // number
+  backup_credits_per_gb_per_hour?: number;
+  
+  // Identifier of the credit plan the credits were calculated with.
+  // string
+  credit_plan_id?: string;
+}
+export interface DeploymentCredits_NetworkTransferCredits {
+  // Destination of the network transfer: "Internet", "InCluster" or "PrivateEndpoint".
+  // string
+  destination?: string;
+  
+  // Credits per GB of network transfer (into and out of the database).
+  // number
+  credits_per_gb?: number;
+}
+
 // Features that are available to new deployments in a given context.
 export interface DeploymentFeatures {
   // Is the use of an IAM provider available?
@@ -1119,6 +1148,11 @@ export interface DeploymentPriceRequest {
   // If set, request for prices based on ArangoGraph credits.
   // boolean
   use_credit_pricing?: boolean;
+  
+  // ArangoDB Platform bundle of the deployment ("coredb", "aisuite", "datascience").
+  // Only used by CalculateDeploymentCredits.
+  // string
+  arangodb_platform_bundle?: string;
 }
 
 // Result of CalculateDeploymentSize
@@ -1875,6 +1909,15 @@ export interface IDataService {
   // - data.deploymentprice.calculate
   CalculateDeploymentPrice: (req: DeploymentPriceRequest) => Promise<DeploymentPrice>;
   
+  // Calculate the credits of a deployment of given settings, for organizations
+  // on the new billing system (Billing 2.0).
+  // The credits follow from the estimated usage of the configuration, priced with
+  // the credit plan that is active now. They include the support plan, and are
+  // the same for every organization.
+  // Required permissions:
+  // - data.deploymentprice.calculate
+  CalculateDeploymentCredits: (req: DeploymentPriceRequest) => Promise<DeploymentCredits>;
+  
   // Get the features that will be available to a deployment in the given context.
   // Required permissions:
   // - data.deploymentfeatures.get on the project that is given in the request.
@@ -2154,6 +2197,19 @@ export class DataService implements IDataService {
   // - data.deploymentprice.calculate
   async CalculateDeploymentPrice(req: DeploymentPriceRequest): Promise<DeploymentPrice> {
     const path = `/api/data/v1/deployment-price/calculate`;
+    const url = path + api.queryString(req, []);
+    return api.get(url, undefined);
+  }
+  
+  // Calculate the credits of a deployment of given settings, for organizations
+  // on the new billing system (Billing 2.0).
+  // The credits follow from the estimated usage of the configuration, priced with
+  // the credit plan that is active now. They include the support plan, and are
+  // the same for every organization.
+  // Required permissions:
+  // - data.deploymentprice.calculate
+  async CalculateDeploymentCredits(req: DeploymentPriceRequest): Promise<DeploymentCredits> {
+    const path = `/api/data/v1/deployment-credits/calculate`;
     const url = path + api.queryString(req, []);
     return api.get(url, undefined);
   }
